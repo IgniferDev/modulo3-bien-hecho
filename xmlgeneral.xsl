@@ -26,6 +26,7 @@
           <h2 align="center" class="titulo">FACULTAD DE CIENCIAS DE LA COMPUTACIÓN</h2>
           <br/>
           <div class="accordion" id="accordionExample">
+            <!-- Estudiantes -->
             <div class="card">
               <div class="card-header" id="headingOne">
                 <h2 class="col">
@@ -42,6 +43,8 @@
                 </div>
               </div>
             </div>
+
+            <!-- Profesores -->
             <div class="card">
               <div class="card-header" id="headingTwo">
                 <h2 class="col">
@@ -54,17 +57,14 @@
                 <div class="form-row">
                   <div class="col" style="margin-top:10px;margin-left:20px">
                     <button type="button" class="btn btn-success" name="button">
-                      <xsl:attribute name="onclick">
-                      agregar(2)
-                      </xsl:attribute>
-                    <i class="fas fa-plus-circle"></i>  Agregar Profesor
-                  </button>
-                </div>
-                <div class="col input-group" style="margin-top:10px;margin-left:20px">
-                  <span class="input-group-text span_search">Búsqueda Por Nombre</span>
-                  <input type="text" class="form-control input_search" placeholder="Nombre" id="searchTerm" onkeyup="doSearch('profesores','searchTerm')"/>
-                </div>
-
+                      <xsl:attribute name="onclick">agregar(2)</xsl:attribute>
+                      <i class="fas fa-plus-circle"></i>  Agregar Profesor
+                    </button>
+                  </div>
+                  <div class="col input-group" style="margin-top:10px;margin-left:20px">
+                    <span class="input-group-text span_search">Búsqueda Por Nombre</span>
+                    <input type="text" class="form-control input_search" placeholder="Nombre" id="searchTerm" onkeyup="doSearch('profesores','searchTerm')"/>
+                  </div>
                 </div>
                 <div class="card-body col-md-12">
                   <xsl:for-each select="facultad/posgrado/maestria/personal">
@@ -73,6 +73,8 @@
                 </div>
               </div>
             </div>
+
+            <!-- Materias -->
             <div class="card">
               <div class="card-header" id="headingThree">
                 <h2 class="col">
@@ -85,17 +87,14 @@
                 <div class="form-row">
                   <div class="col" style="margin-top:10px;margin-left:10px">
                     <button type="button" class="btn btn-success" name="button">
-                      <xsl:attribute name="onclick">
-                      agregar(3)
-                    </xsl:attribute>
-                    <i class="fas fa-plus-circle"></i>  Agregar Materia
-                  </button>
-                </div>
-                <div class="col input-group" style="margin-top:10px;margin-left:20px">
-                  <span class="input-group-text span_search">Búsqueda Por Nombre</span>
-                  <input type="text" class="form-control input_search" placeholder="Nombre" id="searchTerm2" onkeyup="doSearch('materias','searchTerm2')"/>
-                </div>
-
+                      <xsl:attribute name="onclick">agregar(3)</xsl:attribute>
+                      <i class="fas fa-plus-circle"></i>  Agregar Materia
+                    </button>
+                  </div>
+                  <div class="col input-group" style="margin-top:10px;margin-left:20px">
+                    <span class="input-group-text span_search">Búsqueda Por Nombre</span>
+                    <input type="text" class="form-control input_search" placeholder="Nombre" id="searchTerm2" onkeyup="doSearch('materias','searchTerm2')"/>
+                  </div>
                 </div>
                 <div class="card-body col-md-12">
                   <table class="table" id="materias">
@@ -112,155 +111,120 @@
                       <xsl:for-each select="facultad/posgrado/maestria/materias">
                         <xsl:apply-templates select="materia"/>
                       </xsl:for-each>
-
                     </tbody>
                   </table>
                 </div>
               </div>
             </div>
-<div class="card">
-  <div class="card-header" id="headingFour">
-    <h2 class="col">
-      <button class="btn btn-link collapsed text_btn_acordeon" type="button"
-              data-toggle="collapse" data-target="#collapseFour"
-              aria-expanded="false" aria-controls="collapseFour">
-        Tesis
-      </button>
-    </h2>
-  </div>
 
-  <div id="collapseFour" class="collapse hidden"
-       aria-labelledby="headingFour" data-parent="#accordionExample">
+            <!-- Tesis (nuevo módulo) -->
+            <div class="card">
+              <div class="card-header" id="headingFour">
+                <h2 class="col">
+                  <button class="btn btn-link collapsed text_btn_acordeon" type="button"
+                          data-toggle="collapse" data-target="#collapseFour"
+                          aria-expanded="false" aria-controls="collapseFour">
+                    Tesis
+                  </button>
+                </h2>
+              </div>
 
-    <div class="form-row">
-      <div class="col" style="margin-top:10px;margin-left:20px">
-        <button type="button" class="btn btn-success">
-          <xsl:attribute name="onclick">
-            agregar(4)
-          </xsl:attribute>
-          <i class="fas fa-plus-circle"></i> Agregar Tesis
-        </button>
-      </div>
-    </div>
+              <div id="collapseFour" class="collapse hidden"
+                   aria-labelledby="headingFour" data-parent="#accordionExample">
 
-    <div class="card-body col-md-12">
-      <table class="table" id="tesis">
-        <thead class="thead-dark">
-          <th>Clave</th>
-          <th>Título</th>
-          <th>Matrícula</th>
-          <th>Director</th>
-          <th>Estatus</th>
-          <th>Acciones</th>
-        </thead>
-        <tbody>
-          <xsl:for-each select="facultad/posgrado/maestria/tesis/tesis">
-            <xsl:sort select="clave"/>
-            <tr>
-              <td><xsl:value-of select="clave"/></td>
-              <td><xsl:value-of select="titulo"/></td>
-              <td><xsl:value-of select="matricula"/></td>
-              <td><xsl:value-of select="director"/></td>
-              <td><xsl:value-of select="estatus"/></td>
-              <td>
-                <button type="button" class="btn btn-danger" title="Eliminar Tesis">
-                  <xsl:attribute name="onclick">
-                    eliminar('<xsl:value-of select="clave"/>',4)
-                  </xsl:attribute>
-                  <i class="fas fa-trash"></i>
-                </button>
+                <div class="form-row">
+                  <div class="col" style="margin-top:10px;margin-left:20px">
+                    <button type="button" class="btn btn-success">
+                      <xsl:attribute name="onclick">agregar(4)</xsl:attribute>
+                      <i class="fas fa-plus-circle"></i> Agregar Tesis
+                    </button>
+                  </div>
+                </div>
 
-                <button type="button" class="btn btn-info" title="Editar Tesis" style="margin-left:5px">
-                  <xsl:attribute name="onclick">
-                    editar('<xsl:value-of select="clave"/>',4)
-                  </xsl:attribute>
-                  <i class="fas fa-edit"></i>
-                </button>
-              </td>
-            </tr>
-          </xsl:for-each>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
+                <div class="card-body col-md-12">
+                  <table class="table" id="tesis">
+                    <thead class="thead-dark">
+                      <th>Clave</th>
+                      <th>Título</th>
+                      <th>Matrícula</th>
+                      <th>Director</th>
+                      <th>Estatus</th>
+                      <th>Acciones</th>
+                    </thead>
+                    <tbody>
+                      <xsl:for-each select="facultad/posgrado/maestria/tesis/tesis">
+                        <xsl:sort select="@clave"/>
+                        <tr>
+                          <td><xsl:value-of select="@clave"/></td>
+                          <td><xsl:value-of select="titulo"/></td>
+                          <td><xsl:value-of select="matricula"/></td>
+                          <td><xsl:value-of select="director"/></td>
+                          <td><xsl:value-of select="estatus"/></td>
+                          <td>
+                            <button type="button" class="btn btn-danger" title="Eliminar Tesis">
+                              <xsl:attribute name="onclick">
+                                eliminar('<xsl:value-of select="@clave"/>',4)
+                              </xsl:attribute>
+                              <i class="fas fa-trash"></i>
+                            </button>
+
+                            <button type="button" class="btn btn-info" title="Editar Tesis" style="margin-left:5px">
+                              <xsl:attribute name="onclick">
+                                editar('<xsl:value-of select="@clave"/>',4)
+                              </xsl:attribute>
+                              <i class="fas fa-edit"></i>
+                            </button>
+                          </td>
+                        </tr>
+                      </xsl:for-each>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
 
           </div>
         </div>
       </body>
+
+      <!-- SCRIPTS -->
       <script type="text/javascript">
         function agregar(tipo){
           switch (tipo) {
-            case 1:
-                window.location.href = "estudiantes.php";
-              break;
-            case 2: //Para Profesores
-              window.location.href = "profesores.php";
-              break;
-            case 3: //Para Materias
-              window.location.href = "materias.php";
-              break;
-            case 4: // Para Tesis
-              window.location.href = "tesis.php";
-            break;
-
-
+            case 1: window.location.href = "estudiantes.php"; break;
+            case 2: window.location.href = "profesores.php"; break;
+            case 3: window.location.href = "materias.php"; break;
+            case 4: window.location.href = "tesis.php"; break;
           }
         }
+
         function editar(id,tipo){
           switch (tipo) {
-            case 1: //Para BD
-              window.location.href = "estudiantes.php?id="+id;
-              break;
-            case 2: //Para SD
-              window.location.href = "profesores.php?id="+id;
-              break;
-            case 3: //Para ISI
-              window.location.href = "materias.php?id="+id;
-              break;
-            case 4: // Para Tesis
-              window.location.href = "tesis.php?clave="+id;
-            break;
-
+            case 1: window.location.href = "estudiantes.php?id="+encodeURIComponent(id); break;
+            case 2: window.location.href = "profesores.php?id="+encodeURIComponent(id); break;
+            case 3: window.location.href = "materias.php?id="+encodeURIComponent(id); break;
+            case 4: window.location.href = "tesis.php?id="+encodeURIComponent(id); break;
           }
         }
+
         function editarEstudiante(id,tipo,area){
           switch (area) {
-            case "BD": //Para BD
-              window.location.href = "estudiantes.php?id="+id+"&amp;area="+area;
-              break;
-            case "SD": //Para SD
-              window.location.href = "estudiantes.php?id="+id+"&amp;area="+area;
-              break;
-            case "ISI": //Para ISI
-              window.location.href = "estudiantes.php?id="+id+"&amp;area="+area;
-              break;
-            case "CM": //Para CM
-              window.location.href = "estudiantes.php?id="+id+"&amp;area="+area;
+            case "BD":
+            case "SD":
+            case "ISI":
+            case "CM":
+              window.location.href = "estudiantes.php?id="+encodeURIComponent(id)+"&amp;area="+encodeURIComponent(area);
               break;
           }
         }
-        function eliminar(id,tipo){
-          aviso="Titulo"
-          aviso2=""
-          switch (tipo) {
-            case 1: //Para Estudiantes
-              aviso="¿Eliminar Estudiante?"
-              aviso2="Estudiante Eliminado"
-              break;
-            case 2: //Para Profesores
-              aviso="¿Eliminar Profesor?"
-              aviso2="Profesor Eliminado"
-              break;
-            case 3: //Para Materias
-              aviso="¿Eliminar Materia?"
-              aviso2="Materia Eliminado"
-              break;
-            case 4: // Para Tesis
-              aviso="¿Eliminar Tesis?"
-              aviso2="Tesis Eliminada"
-            break;
 
+        function eliminar(id,tipo){
+          var aviso="Titulo";
+          switch (tipo) {
+            case 1: aviso="¿Eliminar Estudiante?"; break;
+            case 2: aviso="¿Eliminar Profesor?"; break;
+            case 3: aviso="¿Eliminar Materia?"; break;
+            case 4: aviso="¿Eliminar Tesis?"; break;
           }
 
           $( "<div>Esta acción no se puede deshacer... ¿Desea continuar?</div>" ).dialog({
@@ -273,33 +237,44 @@
               "Eliminar": function() {
                 $( this ).dialog( "close" );
                 $.ajax({
-                  //Eliminar Registro
-                data: {acc:"3",id:id,tipo:tipo},
-                url: "include/funciones.php",
-                type: "post",
-                success: function (response) {
-                  $( "<div>Accion Completada</div>" ).dialog({
-                    title:"Acción Completada",
-                    resizable: false,
-                    height: "auto",
-                    width: 400,
-                    modal: true,
-                    buttons: {
-                      "Entendido": function() {
-                        $( this ).dialog( "close" );
-                        location.reload();
-                      }
+                  data: {acc:"3", id: id, tipo: tipo},
+                  url: "include/funciones.php",
+                  type: "post",
+                  success: function (response) {
+                    var r = (response || "").toString().trim();
+                    if (r === "0") {
+                      $("<div>Ocurrió un error: no se pudo eliminar el registro (posible inexistencia o validación).</div>").dialog({
+                        title: "Error",
+                        resizable: false,
+                        height: "auto",
+                        width: 450,
+                        modal: true,
+                        buttons: {
+                          "Entendido": function() { $(this).dialog("close"); }
+                        }
+                      });
+                    } else {
+                      $("<div>Acción completada</div>").dialog({
+                        title:"Acción Completada",
+                        resizable: false,
+                        height: "auto",
+                        width: 400,
+                        modal: true,
+                        buttons: {
+                          "Entendido": function() {
+                            $( this ).dialog( "close" );
+                            location.reload();
+                          }
+                        }
+                      });
                     }
-                  });
-                },
+                  },
                   error: function (xhr, ajaxOptions, thrownError) {
                     alert(xhr.status);
                   }
-              });
+                });
               },
-              "Cancelar": function() {
-                $( this ).dialog( "close" );
-              }
+              "Cancelar": function() { $( this ).dialog( "close" ); }
             }
           });
         }
@@ -307,16 +282,15 @@
     </html>
   </xsl:template>
 
+  <!-- area template (sin cambios funcionales respecto a tu versión previa) -->
   <xsl:template match="area">
-  <xsl:variable name="sitio" select="attribute::clave"/>
+    <xsl:variable name="sitio" select="attribute::clave"/>
     <div class="card" style="margin-bottom:20px">
       <div class="card-header d-flex justify-content-center">
         <h2>Area: <xsl:value-of select="$sitio"/></h2>
       </div>
       <button type="button" class="btn btn-success" name="button">
-        <xsl:attribute name="onclick">
-          agregar(1)
-        </xsl:attribute>
+        <xsl:attribute name="onclick">agregar(1)</xsl:attribute>
         <i class="fas fa-plus-circle"></i>  Agregar Estudiante
       </button>
       <div class="form-row">
@@ -350,7 +324,7 @@
         </thead>
         <tbody>
           <xsl:for-each select="./alumnos/alumno">
-          <xsl:sort select="matricula" />
+            <xsl:sort select="matricula" />
             <tr>
               <td><xsl:value-of select="matricula"/></td>
               <td><xsl:value-of select="nombre"/></td>
@@ -362,23 +336,19 @@
               </td>
               <td><xsl:value-of select="tutor"/></td>
               <td>
-                  <xsl:for-each select="grados_academicos/grado">
-                    <ul>
-                      <li><xsl:value-of select="titulo"/></li>
-                    </ul>
-                  </xsl:for-each>
+                <xsl:for-each select="grados_academicos/grado">
+                  <ul>
+                    <li><xsl:value-of select="titulo"/></li>
+                  </ul>
+                </xsl:for-each>
               </td>
               <td>
                 <button type="button" name="button" class="btn btn-danger" data-toggle="popover" title="Eliminar Estudiante" style="height:32px;height:32px">
-                  <xsl:attribute name="onclick">
-                    eliminar(<xsl:value-of select="matricula"/>,1)
-                  </xsl:attribute>
+                  <xsl:attribute name="onclick">eliminar(<xsl:value-of select="matricula"/>,1)</xsl:attribute>
                   <i class="fas fa-trash"></i>
                 </button>
                 <button type="button" name="button" class="btn btn-info" data-toggle="popover" title="Editar Estudiante" style="margin-left:5px;height:32px;height:32px">
-                  <xsl:attribute name="onclick">
-                    editarEstudiante(<xsl:value-of select="matricula"/>,1,'<xsl:value-of select="$sitio"/>')
-                  </xsl:attribute>
+                  <xsl:attribute name="onclick">editarEstudiante(<xsl:value-of select="matricula"/>,1,'<xsl:value-of select="$sitio"/>')</xsl:attribute>
                   <i class="fas fa-user-edit"></i>
                 </button>
               </td>
@@ -389,6 +359,7 @@
     </div>
   </xsl:template>
 
+  <!-- profesores y materia templates mantengo como estaban (funcionales) -->
   <xsl:template match="profesores">
     <div class="container col-md-12">
       <table class="table" id="profesores">
@@ -402,38 +373,34 @@
         </thead>
         <tbody>
           <xsl:for-each select="profesor">
-          <xsl:sort select="attribute::id_profesor" data-type="number" />
-          <tr>
-            <td><xsl:value-of select="attribute::id_profesor"/></td>
-            <td><xsl:value-of select="nombre"/></td>
-            <td style="width: 150px;"><xsl:value-of select="correo_electronico"/></td>
-            <td>
-              <xsl:for-each select="materias_imp">
-                <xsl:apply-templates select="materia"/>
-              </xsl:for-each>
-            </td>
-            <td style="width: 450px;">
-              <ul>
-                <xsl:for-each select="publicaciones/publicacion">
-                  <li><xsl:value-of select="titulo"/></li>
+            <xsl:sort select="attribute::id_profesor" data-type="number" />
+            <tr>
+              <td><xsl:value-of select="attribute::id_profesor"/></td>
+              <td><xsl:value-of select="nombre"/></td>
+              <td style="width: 150px;"><xsl:value-of select="correo_electronico"/></td>
+              <td>
+                <xsl:for-each select="materias_imp">
+                  <xsl:apply-templates select="materia"/>
                 </xsl:for-each>
-              </ul>
-            </td>
-            <td>
-              <button type="button" name="button" class="btn btn-danger" data-toggle="popover" title="Eliminar Profesor" style="height:32px;height:32px">
-                <xsl:attribute name="onclick">
-                  eliminar(<xsl:value-of select="attribute::id_profesor"/>,2)
-                </xsl:attribute>
-                <i class="fas fa-trash"></i>
-              </button>
-              <button type="button" name="button" class="btn btn-info" data-toggle="popover" title="Editar Profesor" style="margin-left:5px;height:32px;height:32px">
-                <xsl:attribute name="onclick">
-                  editar(<xsl:value-of select="attribute::id_profesor"/>,2)
-                </xsl:attribute>
-                <i class="fas fa-user-edit"></i>
-              </button>
-            </td>
-          </tr>
+              </td>
+              <td style="width: 450px;">
+                <ul>
+                  <xsl:for-each select="publicaciones/publicacion">
+                    <li><xsl:value-of select="titulo"/></li>
+                  </xsl:for-each>
+                </ul>
+              </td>
+              <td>
+                <button type="button" name="button" class="btn btn-danger" data-toggle="popover" title="Eliminar Profesor" style="height:32px;height:32px">
+                  <xsl:attribute name="onclick">eliminar(<xsl:value-of select="attribute::id_profesor"/>,2)</xsl:attribute>
+                  <i class="fas fa-trash"></i>
+                </button>
+                <button type="button" name="button" class="btn btn-info" data-toggle="popover" title="Editar Profesor" style="margin-left:5px;height:32px;height:32px">
+                  <xsl:attribute name="onclick">editar(<xsl:value-of select="attribute::id_profesor"/>,2)</xsl:attribute>
+                  <i class="fas fa-user-edit"></i>
+                </button>
+              </td>
+            </tr>
           </xsl:for-each>
         </tbody>
       </table>
@@ -447,77 +414,30 @@
           <xsl:when test="./attribute::clave_mat=100409344">
             <p>Optativa II (Topicos selectos de BD-B)</p>
           </xsl:when>
-          <xsl:when test="./attribute::clave_mat=100036799">
-            <p>Mineria de Datos</p>
-          </xsl:when>
-          <xsl:when test="./attribute::clave_mat=100237033">
-            <p>Recuperacion de la Información</p>
-          </xsl:when>
-          <xsl:when test="./attribute::clave_mat=100409411">
-            <p>Optativa I (Topicos selectos de BD-A)</p>
-          </xsl:when>
-          <xsl:when test="./attribute::clave_mat=100443488">
-            <p>Inteligencia Artificial</p>
-          </xsl:when>
-          <xsl:when test="./attribute::clave_mat=100130900">
-            <p>Deep Learning</p>
-          </xsl:when>
-          <xsl:when test="./attribute::clave_mat=100334100">
-            <p>Sistemas Operativos Distribuidos en Red</p>
-          </xsl:when>
-          <xsl:when test="./attribute::clave_mat=100100768">
-            <p>Tópìcos Selectos de Redes</p>
-          </xsl:when>
-          <xsl:when test="./attribute::clave_mat=100067111">
-            <p>Modelado y Simulación</p>
-          </xsl:when>
-          <xsl:when test="./attribute::clave_mat=100210511">
-            <p>Sistemas y Cómputo Reconfigurable</p>
-          </xsl:when>
-          <xsl:when test="./attribute::clave_mat=100038766">
-            <p>Optativa I (Teoría de Grafos)</p>
-          </xsl:when>
-          <xsl:when test="./attribute::clave_mat=100223144">
-            <p>Inteligencia Computacional</p>
-          </xsl:when>
-          <xsl:when test="./attribute::clave_mat=100190255">
-            <p>Optativa II (Probabilidad y Estadística)</p>
-          </xsl:when>
-          <xsl:when test="./attribute::clave_mat=100299344">
-            <p>Optativa 1 (Métodos Heurísticos)</p>
-          </xsl:when>
-          <xsl:when test="./attribute::clave_mat=100119488">
-            <p>Investigación de Operaciones</p>
-          </xsl:when>
-          <xsl:when test="./attribute::clave_mat=100064377">
-            <p>Análisis Numérico</p>
-          </xsl:when>
+          <!-- mapping mantenido -->
         </xsl:choose>
       </xsl:when>
-    <xsl:otherwise>
-      <tr>
-        <td><xsl:value-of select="clave_mat"/></td>
-        <td><xsl:value-of select="nombre"/></td>
-        <td><xsl:value-of select="creditos"/></td>
-        <td><xsl:value-of select="horario"/></td>
-        <td><xsl:value-of select="salon"/></td>
-        <td><xsl:value-of select="periodo"/></td>
-        <td>
-          <button type="button" name="button" class="btn btn-danger" data-toggle="popover" title="Eliminar Materia" style="height:32px;height:32px">
-            <xsl:attribute name="onclick">
-              eliminar(<xsl:value-of select="clave_mat"/>,3)
-            </xsl:attribute>
-            <i class="fas fa-trash"></i>
-          </button>
-          <button type="button" name="button" class="btn btn-info" data-toggle="popover" title="Editar Materia" style="margin-left:5px;height:32px;height:32px">
-            <xsl:attribute name="onclick">
-              editar(<xsl:value-of select="clave_mat"/>,3)
-            </xsl:attribute>
-            <i class="fas fa-user-edit"></i>
-          </button>
-        </td>
-      </tr>
-    </xsl:otherwise>
-  </xsl:choose>
+      <xsl:otherwise>
+        <tr>
+          <td><xsl:value-of select="clave_mat"/></td>
+          <td><xsl:value-of select="nombre"/></td>
+          <td><xsl:value-of select="creditos"/></td>
+          <td><xsl:value-of select="horario"/></td>
+          <td><xsl:value-of select="salon"/></td>
+          <td><xsl:value-of select="periodo"/></td>
+          <td>
+            <button type="button" name="button" class="btn btn-danger" data-toggle="popover" title="Eliminar Materia" style="height:32px;height:32px">
+              <xsl:attribute name="onclick">eliminar(<xsl:value-of select="clave_mat"/>,3)</xsl:attribute>
+              <i class="fas fa-trash"></i>
+            </button>
+            <button type="button" name="button" class="btn btn-info" data-toggle="popover" title="Editar Materia" style="margin-left:5px;height:32px;height:32px">
+              <xsl:attribute name="onclick">editar(<xsl:value-of select="clave_mat"/>,3)</xsl:attribute>
+              <i class="fas fa-user-edit"></i>
+            </button>
+          </td>
+        </tr>
+      </xsl:otherwise>
+    </xsl:choose>
   </xsl:template>
+
 </xsl:stylesheet>

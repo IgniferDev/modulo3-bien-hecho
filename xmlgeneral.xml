@@ -689,20 +689,25 @@
         <!--Materias de CM-->
       </materias>
       <!-- NUEVO MÓDULO -->
-      <tesis>
-        <tesis clave="T-001">
-          <titulo>Sistema de Gestión Académica con XML</titulo>
-          <matricula>201485693</matricula>     <!-- matrícula del alumno (debe existir) -->
-          <director>2</director>              <!-- id_profesor del director (debe existir) -->
-          <codirector/>          <!-- opcional -->
-          <linea>BD</linea>
-          <fecha>2024-11-15</fecha>
-          <avance>30</avance>
-          <modalidad>Tesis Experimental</modalidad>
-          <estatus>Registrado</estatus>
-        </tesis>
-        <!-- Puedes añadir más <tesis clave="..."> aquí -->
-      <tesis clave="201485694"><titulo>Prueba de la tesis a ver si jala la tesis</titulo><matricula>201236985</matricula><director>1</director><codirector>1</codirector><linea>IA</linea><fecha>2026-01-01</fecha><avance>70</avance><modalidad>Tesis Experimental</modalidad><estatus>Aprobado</estatus></tesis></tesis>
+<!-- =================== TESIS =================== -->
+    <tesis>
+
+      <tesis clave="T-001">
+        <titulo>Sistema de Gestión Académica con XML</titulo>
+        <matricula>201485693</matricula>
+        <director>2</director>
+        <codirector/>
+        <linea>BD</linea>
+        <fecha>2024-11-15</fecha>
+        <avance>30</avance>
+        <modalidad>Tesis Experimental</modalidad>
+        <estatus>Registrado</estatus>
+      </tesis>
+
+      
+
+    </tesis>
+<!-- ============================================= -->
     </maestria>
     <doctorado/>
   </posgrado>
